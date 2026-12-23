@@ -40,7 +40,7 @@ LabSlot takes a **pessimistic row lock on the Room row**
 (`SELECT ... FOR UPDATE`) inside the booking transaction. All booking,
 cancellation, and waitlist-promotion attempts for the same room serialize on
 that lock, making overlap-check + insert atomic per room; different rooms
-proceed in parallel. Verified by a 16-thread race test: exactly one `201`,
+proceed in parallel. Verified by a race test with 16 concurrent threads: exactly one `201`,
 fifteen `409`s.
 
 Tradeoff: a Postgres exclusion constraint
@@ -120,7 +120,7 @@ curl -s localhost:8080/api/rooms
 Integration tests (H2, Flyway schema): register/login/duplicate/wrong-password,
 ADMIN self-register block, role gates, booking conflict 409, adjacent-slot
 allowance, waitlist promotion on cancel, availability exclusion, and a
-16-thread concurrent-booking race (exactly one winner).
+concurrent-booking race with 16 concurrent threads (exactly one winner).
 
 ## Benchmarks
 
