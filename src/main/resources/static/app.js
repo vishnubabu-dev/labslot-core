@@ -7,7 +7,7 @@ function headers() {
                : { 'Content-Type': 'application/json' };
 }
 async function api(path, opts = {}) {
-  const res = await fetch(path, { ...opts, headers: headers() });
+  const res = await fetch((window.LABSLOT_API_BASE || '') + path, { ...opts, headers: headers() });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
   return data;
