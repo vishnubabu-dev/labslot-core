@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:labslot;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: false
+app:
+  jwt:
+    # Local/demo only. Production MUST set JWT_SECRET (>=32 chars) in the environment.
+    secret: ${JWT_SECRET:local-demo-only-secret-change-me-0123456789}
+  seed-demo: true

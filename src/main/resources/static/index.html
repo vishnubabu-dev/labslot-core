@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabSlot — Campus Room Booking</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>LabSlot</h1>
+  <p>Conflict-free lab &amp; study-room booking</p>
+  <span id="who"></span>
+</header>
+<main>
+  <section id="auth">
+    <h2>Login</h2>
+    <input id="email" type="email" placeholder="email" value="student@labslot.demo">
+    <input id="password" type="password" placeholder="password" value="student-demo-pass">
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+    <p class="hint">Demo: student@labslot.demo / student-demo-pass · admin@labslot.demo / admin-demo-pass</p>
+  </section>
+  <section>
+    <h2>Find available rooms</h2>
+    <label>Start <input id="start" type="datetime-local"></label>
+    <label>End <input id="end" type="datetime-local"></label>
+    <label>Min capacity <input id="cap" type="number" value="1" min="1"></label>
+    <label>Type
+      <select id="type"><option value="">Any</option><option>LAB</option><option>STUDY</option><option>SEMINAR</option></select>
+    </label>
+    <button onclick="search()">Search availability</button>
+    <ul id="rooms"></ul>
+  </section>
+  <section>
+    <h2>My bookings</h2>
+    <button onclick="loadMine()">Refresh</button>
+    <ul id="mine"></ul>
+    <h2>My waitlist</h2>
+    <ul id="wait"></ul>
+  </section>
+  <p id="msg"></p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
